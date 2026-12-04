@@ -28,8 +28,13 @@ on:
 permissions: {}
 
 # One run at a time per watched workflow, so two failures can't open two issues.
-# A newer pending run replaces an older one; that's fine, because the reusable
-# workflow lets only the watched workflow's newest run decide.
+# With the default `queue: single`, a newly queued run replaces the pending one,
+# even when that one handles the watched workflow's newest run (runs can finish
+# out of order, and cancelled runs queue too). That failure is then reported on
+# the workflow's next failing run; a dropped recovery is closed by the next
+# green run or by `steward ci-issues`. `queue: max` would keep every run, but
+# actionlint rejects the key (rhysd/actionlint#657); tracked in
+# DevSecNinja/repo-steward#407.
 concurrency:
   group: ci-failure-issue-${{ github.event.workflow_run.workflow_id }}
   cancel-in-progress: false
