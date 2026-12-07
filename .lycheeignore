@@ -1,0 +1,2 @@
+# archive.org snapshots never change, and the site refuses some GitHub runner connections.
+^https://web\.archive\.org/web/
