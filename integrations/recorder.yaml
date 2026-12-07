@@ -1,6 +1,7 @@
+---
 # Run the following in the SQLite Web interface to identify
 # sensors that take up the most space:
-# 
+#
 # SELECT
 #   COUNT(*) AS cnt,
 #   COUNT(*) * 100 / (SELECT COUNT(*) FROM states) AS cnt_pct,

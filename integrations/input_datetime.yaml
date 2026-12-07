@@ -1,3 +1,4 @@
+---
 input_datetime:
   wakeup_time:
     name: "Wake-up time"

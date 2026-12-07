@@ -1,8 +1,8 @@
 ---
-  #
-  # Debug Mode switch
-  #
-  
+#
+# Debug Mode switch
+#
+
 platform: template
 id: "${device_id}_debug_mode"
 name: "Debug Mode"

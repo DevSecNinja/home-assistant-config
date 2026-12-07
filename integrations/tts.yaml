@@ -1,3 +1,4 @@
+---
 tts:
   - platform: microsoft
     api_key: !secret tts_microsoft_api
