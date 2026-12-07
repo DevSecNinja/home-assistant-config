@@ -4,7 +4,7 @@
 # DevSecNinja/.github workflow-templates/lint.yml and
 # docs/workflow-trigger-conventions.md. Private repos get lint-private.yml.
 # Renovate keeps the pin and the mise version current. When steward opens the
-# PR, $default-branch becomes the repo's default branch.
+# PR, main becomes the repo's default branch.
 name: Lint
 
 on:
@@ -17,7 +17,7 @@ on:
   # analysis as the baseline for PR alerts.
   push:
     branches:
-      - $default-branch
+      - main
 
 permissions:
   contents: read
@@ -30,13 +30,16 @@ concurrency:
 
 jobs:
   lint:
-    uses: DevSecNinja/.github/.github/workflows/lint.yml@7f47ce5a0a00e8c36357e547fd66e5dac102f072 # v5.3.0
+    uses: DevSecNinja/.github/.github/workflows/lint.yml@56abff363111ceb649936346e3c971ccfad39e70 # v6.0.0
     permissions:
       contents: read
       security-events: write
     with:
       # renovate: datasource=github-releases depName=jdx/mise
       mise-version: "2026.11.9"
+      # A failing linter, scanner install or SARIF upload fails the run, so a
+      # gap can't look green (owner decision, T332).
+      lint-fail-on-error: true
       # The Secret scan caller uploads the gitleaks history (DevSecNinja/.github#677).
       upload-gitleaks-history: false
       # The linters run from the repo's own mise config (.mise.toml): pin the
@@ -48,3 +51,11 @@ jobs:
       # and yamlfmt configs exclude .specify/**. The linters stay on for the rest.
       lint-shellcheck-exclude: ".specify/*"
       lint-shfmt-exclude: ".specify/*"
+      # Home Assistant rewrites automations.yaml on every UI save, and blueprints/
+      # holds upstream copies: the YAML style linters skip both (T332).
+      lint-yamlfmt-exclude: |
+        automations.yaml
+        blueprints/**
+      lint-yamllint-exclude: |-
+        automations.yaml
+        blueprints/**

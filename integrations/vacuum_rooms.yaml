@@ -1,3 +1,4 @@
+---
 #
 # This config creates the sensors that maintain when a room was
 # last cleaned by the vacuum cleaner. The vacuum script will
@@ -40,7 +41,8 @@ template:
   - sensor:
       - name: "Vacuum Room - Living Room"
         device_class: "timestamp"
-        state: "{{ as_timestamp(states('input_datetime.vacuum_room_living_room')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true) }}"
+        state: "{{ as_timestamp(states('input_datetime.vacuum_room_living_room')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z',
+          true) }}"
         icon: mdi:sofa
         unique_id: vacuum_room_living_room
         attributes:
@@ -50,7 +52,8 @@ template:
 
       - name: "Vacuum Room - Bathroom"
         device_class: "timestamp"
-        state: "{{ as_timestamp(states('input_datetime.vacuum_room_bathroom')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true) }}"
+        state: "{{ as_timestamp(states('input_datetime.vacuum_room_bathroom')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true)
+          }}"
         icon: mdi:shower
         unique_id: vacuum_room_bathroom
         attributes:
@@ -60,7 +63,8 @@ template:
 
       - name: "Vacuum Room - Hall"
         device_class: "timestamp"
-        state: "{{ as_timestamp(states('input_datetime.vacuum_room_hall')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true) }}"
+        state: "{{ as_timestamp(states('input_datetime.vacuum_room_hall')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true)
+          }}"
         icon: mdi:coat-rack
         unique_id: vacuum_room_hall
         attributes:
@@ -70,7 +74,8 @@ template:
 
       - name: "Vacuum Room - Toilet"
         device_class: "timestamp"
-        state: "{{ as_timestamp(states('input_datetime.vacuum_room_toilet')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true) }}"
+        state: "{{ as_timestamp(states('input_datetime.vacuum_room_toilet')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true)
+          }}"
         icon: mdi:toilet
         unique_id: vacuum_room_toilet
         attributes:
@@ -80,7 +85,8 @@ template:
 
       - name: "Vacuum Room - Bedroom"
         device_class: "timestamp"
-        state: "{{ as_timestamp(states('input_datetime.vacuum_room_bedroom')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true) }}"
+        state: "{{ as_timestamp(states('input_datetime.vacuum_room_bedroom')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true)
+          }}"
         icon: mdi:bed
         unique_id: vacuum_room_bedroom
         attributes:
@@ -90,7 +96,8 @@ template:
 
       - name: "Vacuum Room - Kitchen"
         device_class: "timestamp"
-        state: "{{ as_timestamp(states('input_datetime.vacuum_room_kitchen')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true) }}"
+        state: "{{ as_timestamp(states('input_datetime.vacuum_room_kitchen')) | timestamp_custom('%Y-%m-%dT%H:%M:%S%z', true)
+          }}"
         icon: mdi:fridge
         unique_id: vacuum_room_kitchen
         attributes:

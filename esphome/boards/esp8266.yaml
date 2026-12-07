@@ -24,4 +24,3 @@ sensor:
     pin: VCC
     name: "Power Supply"
     id: "${device_id}_power_supply"
-  

@@ -1,3 +1,4 @@
+---
 substitutions:
   mhz19b_pin_tx: GPIO3 # 6 Make sure this is a UART port & reversed RX/TX - see pinout scheme
   mhz19b_pin_rx: GPIO1 # 7 Make sure this is a UART port & reversed RX/TX - see pinout scheme
@@ -19,10 +20,10 @@ select:
   - <<: !include ../select/uart.yaml
 
 logger:
-    # Disable UART Logging as we need it for the RX/TX
-    baud_rate: 0
-    # Uncomment when debugging UART
-    # level: VERY_VERBOSE
+  # Disable UART Logging as we need it for the RX/TX
+  baud_rate: 0
+  # Uncomment when debugging UART
+  # level: VERY_VERBOSE
 
 # Source: koenvervloesem/ESPHome-Air-Quality-Monitor/blob/main/common/mh-z19b.yaml
 # MIT License - Copyright (c) 2021 Koen Vervloesem

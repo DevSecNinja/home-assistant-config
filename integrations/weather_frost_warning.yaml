@@ -1,13 +1,14 @@
+---
 #
 # Frost Warning
 #
-# Very useful to get a notification the evening before frost to put the 
+# Very useful to get a notification the evening before frost to put the
 # Snow Cover on the car window to prevent having to defrost the windows.
 #
 # Source: https://community.home-assistant.io/t/frost-warning-via-weather-forecast/75973/12
 #
 # Use the following widget on your dashboard:
-# 
+#
 # type: markdown
 # content: |-
 #   From {{ as_timestamp(state_attr("sensor.frost_warning", "first_frost_date"))
@@ -52,7 +53,7 @@ template:
           {%- for fc in daily_weather['weather.buienradar'].forecast -%}
               {%- if fc.templow < ns.templow -%}
                   {%- set ns.templow = fc.templow -%}
-              {%- endif -%} 
+              {%- endif -%}
           {%- endfor -%}
           {{ns.templow}}
         attributes:
@@ -61,7 +62,7 @@ template:
             {%- for fc in daily_weather['weather.buienradar'].forecast -%}
                 {%- if fc.templow < ns.templow -%}
                     {%- set ns.datetime = fc.datetime -%}
-                {%- endif -%} 
+                {%- endif -%}
             {%- endfor -%}
             {{ns.datetime}}
           forecastdays: >-
@@ -105,29 +106,28 @@ template:
 automation:
   - id: '1728145134278'
     alias: 'Weather Frost Warning: Send Notification'
-    description: If frost is forecast in the weather forecast, then send out a notification
-      so that the windshield can be put in front of the car window.
+    description: If frost is forecast in the weather forecast, then send out a notification so that the windshield can be
+      put in front of the car window.
     triggers:
-    - entity_id: sensor.frost_warning
-      from: 'off'
-      to: 'on'
-      trigger: state
-    - trigger: time
-      at:
-        - '18:00:00'
+      - entity_id: sensor.frost_warning
+        from: 'off'
+        to: 'on'
+        trigger: state
+      - trigger: time
+        at:
+          - '18:00:00'
     conditions:
-    - condition: state
-      entity_id: sensor.frost_warning
-      state: 'on'
+      - condition: state
+        entity_id: sensor.frost_warning
+        state: 'on'
     actions:
-    - data:
-        title: ⚠️ Frost Warning!
-        message: From {{ as_timestamp(state_attr("sensor.frost_warning", "first_frost_date"))
-          | timestamp_custom("%a %d %b", True) }}, it should freeze with temperatures
-          down to {{ state_attr('sensor.frost_warning', 'temp_low') }}°C on {{state_attr('sensor.frost_warning',
-          'frostdays') }} day(s) in the coming {{state_attr('sensor.frost_warning', 'forecastdays')
-          }} days.
-        data:
-          priority: 1
-      action: notify.mobile_app_jean_pauls_iphone
+      - data:
+          title: ⚠️ Frost Warning!
+          message: From {{ as_timestamp(state_attr("sensor.frost_warning", "first_frost_date")) | timestamp_custom("%a %d
+            %b", True) }}, it should freeze with temperatures down to {{ state_attr('sensor.frost_warning', 'temp_low') }}°C
+            on {{state_attr('sensor.frost_warning', 'frostdays') }} day(s) in the coming {{state_attr('sensor.frost_warning',
+            'forecastdays') }} days.
+          data:
+            priority: 1
+        action: notify.mobile_app_jean_pauls_iphone
     mode: single

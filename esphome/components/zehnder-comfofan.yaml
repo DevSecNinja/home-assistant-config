@@ -14,7 +14,9 @@ external_components:
       ref: main
     #   ref: fix/9-low-medium-high-auto-buttons-not-working
     # refresh: 0s # Always check for updates on the Git repository. Turn this on when regularly committing to the repo e.g. during troubleshooting
-    components: [ nrf905, zehnder ]
+    components:
+      - nrf905
+      - zehnder
 
 esphome:
   on_boot:
@@ -27,7 +29,7 @@ esphome:
 
 # SPI
 spi:
-  clk_pin:  ${nrf905_pin_clk}
+  clk_pin: ${nrf905_pin_clk}
   mosi_pin: ${nrf905_pin_mosi}
   miso_pin: ${nrf905_pin_miso}
 
@@ -107,13 +109,8 @@ text_sensor:
     id: "${device_id}_ventilation_mode"
     update_interval: 15s
     icon: mdi:information
-    lambda: !lambda 'switch (${device_id}_ventilation->speed) {
-                     case 1: return std::string("Low");
-                     case 2: return std::string("Medium");
-                     case 3: return std::string("High");
-                     case 4: return std::string("Max");
-                     default: return std::string("Auto");
-                 }'
+    lambda: !lambda 'switch (${device_id}_ventilation->speed) { case 1: return std::string("Low"); case 2: return std::string("Medium");
+      case 3: return std::string("High"); case 4: return std::string("Max"); default: return std::string("Auto"); }'
 
 number:
   - platform: template
@@ -126,11 +123,11 @@ number:
     step: 5
     set_action:
       then:
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(4, x);
-      - number.set:
-          id: ${device_id}_timer_in_minutes
-          value: 0
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(4, x);
+        - number.set:
+            id: ${device_id}_timer_in_minutes
+            value: 0
 
 button:
   # Auto
@@ -140,11 +137,11 @@ button:
     icon: mdi:fan-auto
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(0, 0);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(0, 0);
   # Low/Medium/High/Max
   - platform: template
     id: ${device_id}_low
@@ -153,11 +150,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(1, 0);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(1, 0);
   - platform: template
     id: ${device_id}_medium
     name: Medium
@@ -165,11 +162,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(2, 0);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(2, 0);
   - platform: template
     id: ${device_id}_high
     name: High
@@ -177,11 +174,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(3, 0);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(3, 0);
   - platform: template
     id: ${device_id}_max
     name: Max
@@ -189,11 +186,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(4, 0);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(4, 0);
   # Low 10/30/60
   - platform: template
     id: ${device_id}_low_10
@@ -202,11 +199,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(1, 10);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(1, 10);
   - platform: template
     id: ${device_id}_low_30
     name: Low 30
@@ -214,11 +211,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(1, 30);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(1, 30);
   - platform: template
     id: ${device_id}_low_60
     name: Low 60
@@ -226,11 +223,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(1, 60);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(1, 60);
   # Medium 10/30/60
   - platform: template
     id: ${device_id}_medium_10
@@ -239,11 +236,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(2, 10);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(2, 10);
   - platform: template
     id: ${device_id}_medium_30
     name: Medium 30
@@ -251,11 +248,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(2, 30);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(2, 30);
   - platform: template
     id: ${device_id}_medium_60
     name: Medium 60
@@ -263,11 +260,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(2, 60);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(2, 60);
   # High 10/30/60
   - platform: template
     id: ${device_id}_high_10
@@ -276,11 +273,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(3, 10);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(3, 10);
   - platform: template
     id: ${device_id}_high_30
     name: High 30
@@ -288,11 +285,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(3, 30);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(3, 30);
   - platform: template
     id: ${device_id}_high_60
     name: High 60
@@ -300,11 +297,11 @@ button:
     disabled_by_default: true
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(3, 60);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(3, 60);
   # Max 10/30/60
   - platform: template
     id: ${device_id}_max_10
@@ -312,33 +309,33 @@ button:
     icon: mdi:fast-forward-10
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(4, 10);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(4, 10);
   - platform: template
     id: ${device_id}_max_30
     name: Max 30
     icon: mdi:fast-forward-30
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(4, 30);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(4, 30);
   - platform: template
     id: ${device_id}_max_60
     name: Max 60
     icon: mdi:fast-forward-60
     on_press:
       then:
-      - light.turn_on: "${device_id}_status_led"
-      - delay: 500ms
-      - light.turn_off: "${device_id}_status_led"
-      - lambda: |-
-          ${device_id}_ventilation->setSpeed(4, 60);
+        - light.turn_on: "${device_id}_status_led"
+        - delay: 500ms
+        - light.turn_off: "${device_id}_status_led"
+        - lambda: |-
+            ${device_id}_ventilation->setSpeed(4, 60);
 
   - platform: template
     id: ${device_id}_dump_config
@@ -385,10 +382,5 @@ fan:
           state: !lambda 'return ${device_id}_ventilation->timer;'
       - text_sensor.template.publish:
           id: ${device_id}_ventilation_mode
-          state: !lambda 'switch (${device_id}_ventilation->speed) {
-                             case 1: return "Low";
-                             case 2: return "Medium";
-                             case 3: return "High";
-                             case 4: return "Max";
-                             default: return "Auto";
-                         }'
+          state: !lambda 'switch (${device_id}_ventilation->speed) { case 1: return "Low"; case 2: return "Medium"; case 3:
+            return "High"; case 4: return "Max"; default: return "Auto"; }'

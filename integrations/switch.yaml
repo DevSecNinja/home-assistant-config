@@ -1,3 +1,4 @@
+---
 switch:
   # Wake on LAN - Desktop
   - platform: wake_on_lan
