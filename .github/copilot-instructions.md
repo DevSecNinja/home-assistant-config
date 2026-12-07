@@ -164,10 +164,9 @@ git --no-pager diff
 
 ### GitHub Actions:
 
-- **Only workflow**: `.github/workflows/todo-to-issue.yaml`
-- Runs on push to main branch
-- Converts TODO comments to GitHub issues
-- **No automated testing or validation** - manual validation required
+- **Lint** (`.github/workflows/lint.yml`): runs on pull requests and pushes to `main` with DevSecNinja/.github's shared lint workflow: yamllint, yamlfmt, dprint, actionlint, shellcheck and shfmt, plus the security scanners zizmor, gitleaks, trivy and checkov (results in code scanning). yamllint and yamlfmt skip the HA-managed `automations.yaml` and the vendored `blueprints/`; dprint skips the generated `README.md`
+- **Secret scan** (`.github/workflows/secret-scan.yml`): scans the full git history with gitleaks on pushes to `main` and weekly
+- **Home Assistant config validation is not automated** - run `hass --script check_config` manually
 
 ### Required Validations Before Commit:
 

@@ -11,10 +11,10 @@ I used to do a lot in YAML but since the push for GUI usage from Home Assistant,
 
 ### Stats
 
-| Description        | Count |
-| ------------------ | ----- |
-| Number of entities | 1384  |
-| Number of sensors  | 708   |
+Description | Count
+-- | --
+Number of entities | 1384
+Number of sensors | 708
 
 ## Hardware
 
@@ -24,16 +24,15 @@ For the full hardware list, see my [home repository](https://github.com/DevSecNi
 
 ### USB
 
-| USB Device name | Host identifier short | Description     | Purpose                                  |
-| --------------- | --------------------- | --------------- | ---------------------------------------- |
-| usb0            | 1cf1                  | ConBee II       | Zigbee Stick                             |
-| usb1            | 10c4                  | WiMOD iM871A    | wmbusmeters stick for heat/water sensors |
-| usb2            | 0403                  | FT232R USB UART | DSMR 4.2 Smart Energy Meter              |
+USB Device name | Host identifier short | Description | Purpose
+-- | -- | -- | -- |
+usb0 | 1cf1 | ConBee II | Zigbee Stick
+usb1 | 10c4 | WiMOD iM871A | wmbusmeters stick for heat/water sensors
+usb2 | 0403 | FT232R USB UART | DSMR 4.2 Smart Energy Meter
 
 ## My installed extensions
 
 ### Add-ons
-
 - [edge] Wmbusmeters (W-MBus to MQTT)
 - Advanced SSH & Web Terminal
 - ESPHome Device Builder
@@ -46,7 +45,6 @@ For the full hardware list, see my [home repository](https://github.com/DevSecNi
 - Studio Code Server
 
 ### Custom integrations
-
 - [Adaptive Lighting](https://github.com/basnijholt/adaptive-lighting)
 - [Alarmo](https://github.com/nielsfaber/alarmo)
 - [Azure Openai Conversation](https://github.com/joselcaguilar/azure-openai-ha)
@@ -66,10 +64,9 @@ For the full hardware list, see my [home repository](https://github.com/DevSecNi
 - [Spook 👻 Your Homie](https://github.com/frenck/spook)
 - [Team Tracker](https://github.com/vasqued2/ha-teamtracker)
 - [Watchman](https://github.com/dummylabs/thewatchman)
-- [🧰 Zha Toolkit Service For Advanced Zigbee Usage](https://github.com/mdeweerd/zha-toolkit)
+- [🧰 Zha Toolkit   Service For Advanced Zigbee Usage](https://github.com/mdeweerd/zha-toolkit)
 
 ### Lovelace plugins
-
 - [Advanced Camera Card](https://github.com/dermotduffy/advanced-camera-card)
 - [Apexcharts Card](https://github.com/RomRider/apexcharts-card)
 - [Battery State Card / Entity Row](https://github.com/maxwroc/battery-state-card)
@@ -87,9 +84,8 @@ For the full hardware list, see my [home repository](https://github.com/DevSecNi
 - [Xiaomi Vacuum Map Card](https://github.com/PiotrMachowski/lovelace-xiaomi-vacuum-map-card)
 
 ### Themes
-
 None
 
----
+***
 
 Generated at 2026-08-16, 00:00 UTC by the [custom readme integration](https://github.com/custom-components/readme) based on [my configuration](templates/README.j2).

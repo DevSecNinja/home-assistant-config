@@ -51,6 +51,9 @@ jobs:
       # and yamlfmt configs exclude .specify/**. The linters stay on for the rest.
       lint-shellcheck-exclude: ".specify/*"
       lint-shfmt-exclude: ".specify/*"
+      # README.md is generated from templates/README.j2 (weekly readme.generate):
+      # dprint skips it so the generator's output stays valid.
+      lint-dprint-exclude: README.md
       # Home Assistant rewrites automations.yaml on every UI save, and blueprints/
       # holds upstream copies: the YAML style linters skip both (T332).
       lint-yamlfmt-exclude: |
