@@ -1,2 +1,2 @@
-# archive.org snapshots never change, and the site refuses some GitHub runner connections.
-^https://web\.archive\.org/web/
+# The archive.org snapshot of the former home repository: archive.org refuses some GitHub runner connections.
+^https://web\.archive\.org/web/20250705181508/https://github\.com/DevSecNinja/home
