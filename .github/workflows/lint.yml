@@ -30,13 +30,13 @@ concurrency:
 
 jobs:
   lint:
-    uses: DevSecNinja/.github/.github/workflows/lint.yml@56abff363111ceb649936346e3c971ccfad39e70 # v6.0.0
+    uses: DevSecNinja/.github/.github/workflows/lint.yml@9ff5eeebf97f7884479f42fc4b7aa9622604f85a # v6.0.1
     permissions:
       contents: read
       security-events: write
     with:
       # renovate: datasource=github-releases depName=jdx/mise
-      mise-version: "2026.11.9"
+      mise-version: "2026.11.14"
       # A failing linter, scanner install or SARIF upload fails the run, so a
       # gap can't look green (owner decision, T332).
       lint-fail-on-error: true
