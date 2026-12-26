@@ -36,7 +36,7 @@ jobs:
       security-events: write
     with:
       # renovate: datasource=github-releases depName=jdx/mise
-      mise-version: "2026.12.3"
+      mise-version: "2026.12.6"
       # A failing linter, scanner install or SARIF upload fails the run, so a
       # gap can't look green (owner decision, T332).
       lint-fail-on-error: true
