@@ -12,6 +12,8 @@
   color: "027fa0"
 - name: renovate/github-tag
   color: "027fa0"
+- name: renovate/dotnet
+  color: "027fa0"
 - name: renovate/gomod
   color: "027fa0"
 - name: renovate/mise

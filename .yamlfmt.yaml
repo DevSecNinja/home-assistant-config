@@ -24,3 +24,5 @@ exclude:
   # nothing and still exits 0.
   - .specify/**
   - .venv*/**
+  # Installed JavaScript dependencies, at any depth (e.g. frontend/node_modules).
+  - "**/node_modules/**"
