@@ -19,6 +19,24 @@
 !README.md
 !.gitignore
 
+# Files that config-sync (DevSecNinja/.github) writes to the repository root.
+# The `*` above would silently drop the ones not tracked yet, such as
+# .editorconfig, whose [*.sh] section sets shfmt's 4-space indent.
+!.editorconfig
+!.gitattributes
+!.gitleaks.toml
+!.lefthook.toml
+!.lefthook
+!.lefthook/**/*
+!.markdownlint.yaml
+!.shellcheckrc
+!.yamlfmt.yaml
+!.yamllint.yaml
+!dprint.json
+!issue-labeler.yaml
+!pr-labeler.yaml
+!renovate.json5
+
 # Never ever
 *secret*.y*ml
 
