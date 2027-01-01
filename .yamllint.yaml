@@ -21,3 +21,4 @@ ignore: |-
   apm.lock.yaml
   apm_modules/
   .venv*/
+  node_modules/
